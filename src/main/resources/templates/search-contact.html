@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('جست‌وجوی مخاطب')}"></head>
+
+<body>
+
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="container page-container">
+
+    <h2 class="page-title">جست‌وجوی مخاطب</h2>
+
+    <div class="card custom-card mb-4">
+
+        <div class="card-body p-4">
+
+            <form th:action="@{/contacts/search}"
+                  method="get">
+
+                <label class="form-label">
+                    نام، نام خانوادگی یا شماره تلفن
+                </label>
+
+                <div class="input-group">
+
+                    <input type="text"
+                           name="keyword"
+                           th:value="${keyword}"
+                           class="form-control"
+                           placeholder="عبارت موردنظر را وارد کنید..."
+                           aria-label="عبارت جست‌وجو">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        جست‌وجو
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div th:if="${searchPerformed}">
+
+        <div th:if="${#lists.isEmpty(contacts)}"
+             class="alert alert-warning text-center">
+
+            مخاطبی با مشخصات واردشده یافت نشد.
+
+        </div>
+
+        <div th:unless="${#lists.isEmpty(contacts)}"
+             class="card custom-card">
+
+            <div class="card-body">
+
+                <h5 class="mb-3">نتایج جست‌وجو</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+                        <tr>
+                            <th>شناسه</th>
+                            <th>نام</th>
+                            <th>شماره تلفن</th>
+                            <th>ایمیل</th>
+                            <th>عملیات</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="contact : ${contacts}">
+
+                            <td th:text="${contact.contactId}"></td>
+
+                            <td th:text="${contact.firstName + ' ' +
+                                (contact.lastName != null ? contact.lastName : '')}">
+                            </td>
+
+                            <td class="contact-number"
+                                th:text="${contact.phoneNumber}">
+                            </td>
+
+                            <td th:text="${contact.email != null ? contact.email : '-'}">
+                            </td>
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <a th:href="@{/contacts/{id}(id=${contact.contactId})}"
+                                       class="btn btn-sm btn-info">
+                                        مشاهده
+                                    </a>
+
+                                    <a th:href="@{/contacts/{id}/edit(id=${contact.contactId})}"
+                                       class="btn btn-sm btn-warning">
+                                        ویرایش
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div th:unless="${searchPerformed}"
+         class="alert alert-info">
+
+        برای شروع جست‌وجو، نام یا شماره تلفن مخاطب را وارد کنید.
+
+    </div>
+
+</main>
+
+<div th:replace="~{fragments :: scripts}"></div>
+
+</body>
+</html>

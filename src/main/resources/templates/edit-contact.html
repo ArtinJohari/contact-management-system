@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('ویرایش مخاطب')}"></head>
+
+<body>
+
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="container page-container">
+
+    <h2 class="page-title">ویرایش اطلاعات مخاطب</h2>
+
+    <div class="card custom-card">
+        <div class="card-body p-4">
+
+            <form th:action="@{/contacts/{id}/edit(id=${contactId})}"
+                  th:object="${contact}"
+                  method="post">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">نام *</label>
+
+                        <input type="text"
+                               th:field="*{firstName}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('firstName')} ? ' is-invalid' : ''">
+
+                        <div class="invalid-feedback"
+                             th:if="${#fields.hasErrors('firstName')}"
+                             th:errors="*{firstName}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">نام خانوادگی</label>
+
+                        <input type="text"
+                               th:field="*{lastName}"
+                               class="form-control">
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('lastName')}"
+                             th:errors="*{lastName}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">شماره تلفن *</label>
+
+                        <input type="tel"
+                               th:field="*{phoneNumber}"
+                               class="form-control"
+                               dir="ltr"
+                               th:classappend="${#fields.hasErrors('phoneNumber')} ? ' is-invalid' : ''">
+
+                        <div class="invalid-feedback"
+                             th:if="${#fields.hasErrors('phoneNumber')}"
+                             th:errors="*{phoneNumber}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">شماره تلفن دوم</label>
+
+                        <input type="tel"
+                               th:field="*{alternativePhone}"
+                               class="form-control"
+                               dir="ltr">
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('alternativePhone')}"
+                             th:errors="*{alternativePhone}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">ایمیل</label>
+
+                        <input type="email"
+                               th:field="*{email}"
+                               class="form-control"
+                               dir="ltr">
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('email')}"
+                             th:errors="*{email}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">آدرس</label>
+
+                        <input type="text"
+                               th:field="*{address}"
+                               class="form-control">
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('address')}"
+                             th:errors="*{address}">
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">توضیحات</label>
+
+                        <textarea th:field="*{description}"
+                                  class="form-control"
+                                  rows="4">
+                        </textarea>
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('description')}"
+                             th:errors="*{description}">
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button type="submit"
+                            class="btn btn-warning">
+                        ذخیره تغییرات
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-outline-secondary">
+                        پاک کردن فرم
+                    </button>
+
+                    <a th:href="@{/contacts}"
+                       class="btn btn-outline-danger">
+                        انصراف
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments :: scripts}"></div>
+
+</body>
+</html>

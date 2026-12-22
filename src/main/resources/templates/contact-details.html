@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('جزئیات مخاطب')}"></head>
+
+<body>
+
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="container page-container">
+
+    <h2 class="page-title">جزئیات مخاطب</h2>
+
+    <div class="card custom-card">
+
+        <div class="card-body p-4">
+
+            <table class="table">
+
+                <tr>
+                    <th>شناسه:</th>
+                    <td th:text="${contact.contactId}"></td>
+                </tr>
+
+                <tr>
+                    <th>نام:</th>
+                    <td th:text="${contact.firstName}"></td>
+                </tr>
+
+                <tr>
+                    <th>نام خانوادگی:</th>
+                    <td th:text="${contact.lastName != null ? contact.lastName : '-'}"></td>
+                </tr>
+
+                <tr>
+                    <th>شماره تلفن:</th>
+                    <td th:text="${contact.phoneNumber}"></td>
+                </tr>
+
+                <tr>
+                    <th>شماره تلفن دوم:</th>
+                    <td th:text="${contact.alternativePhone != null ? contact.alternativePhone : '-'}"></td>
+                </tr>
+
+                <tr>
+                    <th>ایمیل:</th>
+                    <td th:text="${contact.email != null ? contact.email : '-'}"></td>
+                </tr>
+
+                <tr>
+                    <th>آدرس:</th>
+                    <td th:text="${contact.address != null ? contact.address : '-'}"></td>
+                </tr>
+
+                <tr>
+                    <th>توضیحات:</th>
+                    <td th:text="${contact.description != null ? contact.description : '-'}"></td>
+                </tr>
+
+            </table>
+
+            <div class="action-buttons">
+
+                <a th:href="@{/contacts/{id}/edit(id=${contact.contactId})}"
+                   class="btn btn-warning">
+                    ویرایش
+                </a>
+
+                <a th:href="@{/contacts/{id}/delete(id=${contact.contactId})}"
+                   class="btn btn-danger">
+                    حذف
+                </a>
+
+                <a th:href="@{/contacts}"
+                   class="btn btn-secondary">
+                    بازگشت
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments :: scripts}"></div>
+
+</body>
+</html>

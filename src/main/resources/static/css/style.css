@@ -1,0 +1,78 @@
+
+body {
+    background-color: #f5f7fb;
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+}
+
+.page-container {
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.page-title {
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #263248;
+}
+
+.custom-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.form-control {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 9px 18px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead {
+    background-color: #edf2f8;
+}
+
+.contact-number {
+    direction: ltr;
+    text-align: right;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+footer {
+    color: #8792a2;
+    text-align: center;
+    padding: 25px;
+}

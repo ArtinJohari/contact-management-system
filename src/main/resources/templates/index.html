@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('صفحه اصلی')}"></head>
+
+<body>
+
+<div th:replace="~{fragments :: navbar}"></div>
+<div th:replace="~{fragments :: messages}"></div>
+
+<main class="container page-container">
+
+    <div class="text-center mb-5">
+        <h1 class="page-title">به دفترچه تلفن خوش آمدید</h1>
+
+        <p class="text-secondary">
+            تمام مخاطبان خود را در یک مکان مدیریت کنید.
+        </p>
+
+        <a th:href="@{/contacts/new}"
+           class="btn btn-primary btn-lg mt-3">
+            افزودن مخاطب جدید
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card custom-card dashboard-card h-100">
+                <div class="card-body text-center p-4">
+                    <h4>فهرست مخاطبان</h4>
+                    <p class="text-secondary">
+                        مشاهده تمام مخاطبان ثبت‌شده
+                    </p>
+                    <a th:href="@{/contacts}"
+                       class="btn btn-outline-primary">
+                        مشاهده فهرست
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card custom-card dashboard-card h-100">
+                <div class="card-body text-center p-4">
+                    <h4>افزودن مخاطب</h4>
+                    <p class="text-secondary">
+                        ثبت اطلاعات یک مخاطب جدید
+                    </p>
+                    <a th:href="@{/contacts/new}"
+                       class="btn btn-outline-success">
+                        افزودن مخاطب
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card custom-card dashboard-card h-100">
+                <div class="card-body text-center p-4">
+                    <h4>جست‌وجوی مخاطب</h4>
+                    <p class="text-secondary">
+                        پیدا کردن مخاطب با نام یا شماره تلفن
+                    </p>
+                    <a th:href="@{/contacts/search}"
+                       class="btn btn-outline-info">
+                        جست‌وجو
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    Contact Management System
+</footer>
+
+<div th:replace="~{fragments :: scripts}"></div>
+
+</body>
+</html>
