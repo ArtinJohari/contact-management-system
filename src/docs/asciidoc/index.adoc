@@ -1,0 +1,56 @@
+= Contact Management System
+:toc:
+:toclevels: 2
+:sectnums:
+
+== Introduction
+
+This document describes the Contact Management System.
+
+The application allows users to create, view, update,
+delete, and search personal contacts.
+
+== Contacts
+
+=== Get All Contacts
+
+Displays all registered contacts.
+
+include::{snippets}/contacts-list/http-request.adoc[]
+
+include::{snippets}/contacts-list/http-response.adoc[]
+
+
+=== Create Contact
+
+Creates a new contact.
+
+include::{snippets}/create-contact/http-request.adoc[]
+
+include::{snippets}/create-contact/form-parameters.adoc[]
+
+include::{snippets}/create-contact/http-response.adoc[]
+
+
+=== Update Contact
+
+Updates an existing contact.
+
+include::{snippets}/update-contact/path-parameters.adoc[]
+
+include::{snippets}/update-contact/form-parameters.adoc[]
+
+include::{snippets}/update-contact/http-request.adoc[]
+
+include::{snippets}/update-contact/http-response.adoc[]
+
+
+=== Delete Contact
+
+Deletes an existing contact.
+
+include::{snippets}/delete-contact/path-parameters.adoc[]
+
+include::{snippets}/delete-contact/http-request.adoc[]
+
+include::{snippets}/delete-contact/http-response.adoc[]

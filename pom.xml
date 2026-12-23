@@ -119,6 +119,12 @@
 						<configuration>
 							<backend>html</backend>
 							<doctype>book</doctype>
+							<sourceDirectory>
+								${project.basedir}/src/docs/asciidoc
+							</sourceDirectory>
+							<outputDirectory>
+								${project.build.directory}/generated-docs
+							</outputDirectory>
 						</configuration>
 					</execution>
 				</executions>
