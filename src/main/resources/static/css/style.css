@@ -76,3 +76,218 @@ footer {
     text-align: center;
     padding: 25px;
 }
+/* ==============================
+   Global Styles
+   ============================== */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --background-color: #f4f6fb;
+    --text-color: #1f2937;
+    --muted-color: #6b7280;
+    --border-color: #e5e7eb;
+    --card-radius: 14px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* ==============================
+   Navbar
+   ============================== */
+
+.navbar {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.nav-link {
+    transition: color 0.2s ease;
+}
+
+/* ==============================
+   Headings
+   ============================== */
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.page-title {
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    color: var(--muted-color);
+    font-size: 0.95rem;
+}
+
+/* ==============================
+   Cards
+   ============================== */
+
+.card {
+    border: 1px solid rgba(229, 231, 235, 0.8);
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+}
+
+/* ==============================
+   Buttons
+   ============================== */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 9px 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   Forms
+   ============================== */
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea.form-control {
+    min-height: 110px;
+}
+
+/* ==============================
+   Tables
+   ============================== */
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.table td,
+.table th {
+    padding: 14px 12px;
+}
+
+/* ==============================
+   Alerts
+   ============================== */
+
+.alert {
+    border: none;
+    border-radius: 10px;
+}
+
+/* ==============================
+   Links
+   ============================== */
+
+a {
+    text-decoration: none;
+}
+
+/* ==============================
+   Empty State
+   ============================== */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted-color);
+}
+
+.empty-state h5 {
+    margin-bottom: 10px;
+}
+
+/* ==============================
+   Responsive Design
+   ============================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .table td,
+    .table th {
+        padding: 10px 8px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+    }
+}
