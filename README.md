@@ -160,15 +160,21 @@ target/generated-docs/index.html
 
 Developed as an academic software engineering project.
 
+## System Architecture
+
+The following diagram illustrates the layered architecture of the Contact Management System and the interaction between its main components.
+
+```mermaid
 flowchart TD
-U["User"] --> UI["Thymeleaf UI"]
-UI --> C["ContactController"]
-C --> DTO["ContactDto"]
-C --> M["ContactMapper"]
-M --> S["ContactService Interface"]
-S --> I["ContactServiceImpl"]
-I --> R["ContactRepository"]
-R --> DB[("PostgreSQL")]
+    U["User"] --> UI["Thymeleaf UI"]
+    UI --> C["ContactController"]
+    C --> DTO["ContactDto"]
+    C --> M["ContactMapper"]
+    M --> S["ContactService Interface"]
+    S --> I["ContactServiceImpl"]
+    I --> R["ContactRepository"]
+    R --> DB[("PostgreSQL")]
 
     C -.-> E["GlobalExceptionHandler"]
     I -.-> EX["Custom Exceptions"]
+```
